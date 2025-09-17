@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Apple Gift Card Code</title>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-10">
+        <h1 class="text-3xl text-center font-bold mb-10">Apple Gift Card Code</h1>
+        <div class="card-code-container flex items-center justify-center flex-col">
+            <p class="text-xl font-bold mb-5">Your gift card code is:</p>
+            <input type="text" id="card-code" class="border border-gray-500 text-gray-900 text-xl rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" readonly>
+            <button id="copy-btn" class="bg-blue-500 border cursor-pointer mt-5 text-white text-xl rounded-lg hover:bg-blue-700 focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 flex items-center justify-center">
+                Copy Code
+            </button>
+            <p class="mt-5 text-xl font-bold">Your gift card balance is: $0.00</p>
+            <p id="copy-message" class="mt-3 text-green-500 hidden">Code copied to clipboard!</p>
+        </div>
+    </div>
+    <script>
+        // Get the PIN value from the URL query parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const pin = urlParams.get('pin');
+
+        // Generate a code based on the PIN
+        let cardCode = '';
+        for (let i = 0; i < 16; i++) {
+            cardCode += pin[i % pin.length];
+        }
+        document.getElementById('card-code').value = cardCode;
+
+        // Add event listener to copy button
+        document.getElementById('copy-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(cardCode);
+            document.getElementById('copy-message').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('copy-message').classList.add('hidden');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
